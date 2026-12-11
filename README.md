@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/robot.gif" alt="Pixel-art robot stamping skills on a conveyor belt" width="660"></p>
+
 # ~/.agents
 
 One place for my agent config: skills, global instructions, subagents and commands.
