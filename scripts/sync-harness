@@ -1,0 +1,69 @@
+#!/bin/sh
+cd ~ || exit 1
+mkdir -p .agents/skills .agents/agents .agents/commands
+
+if [ -t 1 ]; then M='\033[38;5;115m' L='\033[38;5;183m' D='\033[2m' B='\033[1m' N='\033[0m'; else M= L= D= B= N=; fi
+pb=0 chg=0
+ko()  { printf "  ${L}✗${N} %s\n" "$*"; pb=$((pb + 1)); }
+say() { printf "  ${M}%s${N} %s\n" "$1" "$2"; chg=$((chg + 1)); }
+
+link() {
+  if [ -e "$2" ] && [ ! -L "$2" ]; then ko "~/$2 est un vrai fichier/dossier : déplace son contenu dans ~/.agents puis supprime-le"; return; fi
+  [ "$(readlink "$2")" = "$1" ] && return
+  mkdir -p "$(dirname "$2")" && ln -sfn "$1" "$2" && say "+" "~/$2"
+}
+link ../.agents/AGENTS.md     .claude/CLAUDE.md
+link ../.agents/agents        .claude/agents
+link ../.agents/commands      .claude/commands
+link ../../.agents/AGENTS.md  .pi/agent/AGENTS.md
+link ../../.agents/commands   .pi/agent/prompts
+
+# One link per skill: ~/.claude/skills/synced (claude.ai skills) must not leak into other harnesses
+mkdir -p .claude/skills
+for d in .claude/skills/*/; do
+  [ -d "$d" ] || continue
+  d=${d%/}; n=${d##*/}
+  [ -L "$d" ] || [ "$n" = synced ] || [ -e ".agents/skills/$n" ] || { mv "$d" ".agents/skills/$n" && say "↩" "rapatrié : $n"; }
+done
+nb=0
+for s in .agents/skills/*/; do [ -d "$s" ] || continue; s=${s%/}; nb=$((nb + 1)); link "../../.agents/skills/${s##*/}" ".claude/skills/${s##*/}"; done
+for l in .claude/skills/*; do [ -L "$l" ] && [ ! -e "$l" ] && rm "$l" && say "−" "retiré : ~/$l"; done
+
+for s in .agents/skills/*/; do
+  [ -d "$s" ] || continue; s=${s%/}; n=${s##*/}; f="$s/SKILL.md"
+  [ -f "$f" ] || { ko "skill $n : pas de SKILL.md"; continue; }
+  grep -q '^description:' "$f" || ko "skill $n : pas de 'description:' (ne se déclenchera pas)"
+  grep -q "^name: *$n *\$" "$f" || ko "skill $n : 'name:' absent ou différent du nom du dossier"
+  for h in .claude/skills .pi/agent/skills .codex/skills; do
+    [ -e "$h/$n" ] && [ ! -L "$h/$n" ] && ko "skill $n : doublon dans ~/$h/$n"
+  done
+done
+for l in .claude/CLAUDE.md .claude/agents .claude/commands .pi/agent/AGENTS.md .pi/agent/prompts .claude/skills/*; do
+  [ -L "$l" ] && [ ! -e "$l" ] && ko "lien cassé : ~/$l"
+done
+
+# Pixels: . empty · o outline · g body · k screen · h face/glare · w chest · y accents
+CORPS='oggggggggggggo .oooooooooooo. ..oooooooooo.. .yoggwwwwggoy. .yoggggggggoy. ..oooooooooo.. ...oo....oo... ..yyy....yyy..'
+robot() {
+  [ -t 1 ] || return 0
+  pal=$1; shift
+  printf '%s\n' "$@" | awk -v p="$pal" '
+    BEGIN { split(p, v, " "); for (i = 1; i <= 6; i++) c[substr("ogkhwy", i, 1)] = v[i] }
+    { getline n; s = "\n  "
+      for (i = 1; i <= length($0); i++) {
+        t = c[substr($0, i, 1)]; u = c[substr(n, i, 1)]
+        s = s (t == "" && u == "" ? " " : t == "" ? "\033[38;5;" u "m▄" : u == "" ? "\033[38;5;" t "m▀" : "\033[38;5;" t ";48;5;" u "m▀") "\033[0m"
+      }
+      printf "%s", s }
+    END { print "\n" }'
+}
+if [ $pb = 0 ]; then
+  robot "30 115 235 159 230 209" .oooooooooooo. oggggggggggggo ogkkkkkkkkkkgo ogkkhkkkkhkkgo ogkkhkkkkhkkgo \
+    ogkkkkkkkkkkgo ogkkkhhhhkkkgo ogkkkkkkkkkkgo $CORPS
+  printf "  ${M}${B}vos harness sont synchronisés !${N}\n  ${D}$nb skill(s) · $chg changement(s)${N}\n\n"
+else
+  robot "60 146 236 183 225 211" .............. ..y........y.. ...o......o... ....o....o.... .oooooooooooo. \
+    oggggggggggggo ogkkkkkkkkkkgo ogkkkkkkhkkkgo ogkkkkkhkkhkgo ogkkkkhkkhkkgo ogkkkhkkhkkkgo ogkkkkkkkkkkgo $CORPS
+  printf "  ${L}${B}oups, $pb problème(s)${N}\n  ${D}corrige les ✗ ci-dessus puis relance${N}\n\n"
+  exit 1
+fi
