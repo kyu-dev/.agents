@@ -1,6 +1,17 @@
 {
   "dismissed": {},
   "skills": {
+    "grilling": {
+      "commit": "8497ce434abe59d36dc159ef47d46b4f84912c4f",
+      "installedAt": "2026-12-12T12:58:33.785Z",
+      "pluginName": "mattpocock-skills",
+      "skillFolderHash": "0c1baffd5df8c711b6cb2c68948d671fbfa745fb",
+      "skillPath": "skills/productivity/grilling/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/mattpocock/skills.git",
+      "updatedAt": "2026-12-12T12:58:33.785Z"
+    },
     "ponytail-audit": {
       "commit": "14f133a35df6c6e629faaec19135c0aa79d05665",
       "installedAt": "2026-12-11T21:54:50.312Z",
