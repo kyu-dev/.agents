@@ -3,7 +3,7 @@
 # ~/.agents
 
 One place for my agent config: skills, global instructions, subagents and commands.
-Every harness reads it through symlinks created by `scripts/sync-harness`.
+Every harness reads it through symlinks created by `scripts/sync-harness.sh`.
 
 ```
 AGENTS.md       → ~/.claude/CLAUDE.md, ~/.pi/agent/AGENTS.md
@@ -15,7 +15,7 @@ commands/       → ~/.claude/commands, ~/.pi/agent/prompts
 ## Usage
 
 ```sh
-git clone <repo> ~/.agents && ~/.agents/scripts/sync-harness   # new machine
+git clone <repo> ~/.agents && ~/.agents/scripts/sync-harness.sh   # new machine
 sync-harness                                               # after adding a skill
 ```
 
