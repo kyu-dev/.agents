@@ -22,6 +22,9 @@ sync-harness                                               # after adding a skil
 `sync-harness` links everything, moves skills installed straight into `~/.claude/skills`
 back here, removes broken links, and reports conflicts. Safe to run anytime.
 
+`sync-harness --prune-langfuse` also lists the skills that exist in Langfuse but no longer here,
+and deletes them after confirmation.
+
 ## Third-party skills
 
 ```sh

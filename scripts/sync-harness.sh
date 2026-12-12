@@ -4,9 +4,15 @@ cd ~ || exit 1
 mkdir -p .agents/skills .agents/agents .agents/commands
 
 if [ -t 1 ]; then M='\033[38;5;115m' L='\033[38;5;183m' D='\033[2m' B='\033[1m' N='\033[0m'; else M= L= D= B= N=; fi
-problems=0 changes=0 skill_count=0
+problems=0 changes=0 skill_count=0 prune=0
+case "$1" in
+  "") ;;
+  --prune-langfuse) prune=1 ;;
+  *) printf "option inconnue : %s\n" "$1" >&2; exit 1 ;;
+esac
 fail() { printf "  ${L}✗${N} %s\n" "$*"; problems=$((problems + 1)); }
-note() { printf "  ${M}%s${N} %s\n" "$1" "$2"; changes=$((changes + 1)); }
+show() { printf "  ${M}%s${N} %s\n" "$1" "$2"; }
+note() { show "$1" "$2"; changes=$((changes + 1)); }
 
 link() {
   if [ -e "$2" ] && [ ! -L "$2" ]; then fail "~/$2 est un vrai fichier/dossier : déplace son contenu dans ~/.agents puis supprime-le"; return; fi
@@ -63,11 +69,37 @@ report_broken_links() {
   done
 }
 
+langfuse_api() {
+  curl -fsS -u "$LANGFUSE_PUBLIC_KEY:$LANGFUSE_SECRET_KEY" -X "$1" "$LANGFUSE_HOST/api/public/$2"
+}
+
+prune_langfuse() {
+  stale=$(langfuse_api GET "skills?limit=100" | jq -r '.data[] | "\(.name) \(.latestVersion)"' | while read -r name latest; do
+    [ -d ".agents/skills/$name" ] || echo "$name $latest"
+  done)
+  [ -n "$stale" ] || return 0
+  printf "  ${L}skills absents en local :${N} %s\n" "$(echo "$stale" | cut -d' ' -f1 | tr '\n' ' ')"
+  [ -t 0 ] || { fail "langfuse : prune refusé sans terminal interactif"; return; }
+  printf "  supprimer de langfuse ? [o/N] "
+  read -r answer
+  case "$answer" in o|O|y|Y) ;; *) return ;; esac
+  while read -r name latest; do
+    version=1
+    while [ "$version" -le "$latest" ]; do
+      langfuse_api DELETE "skills/$name/versions/$version" >/dev/null 2>&1 || fail "langfuse : $name@$version non supprimé"
+      version=$((version + 1))
+    done
+    show "−" "langfuse : $name"
+  done <<EOF
+$stale
+EOF
+}
+
 push_langfuse() {
   [ -f .agents/.env ] && { set -a; . ./.agents/.env; set +a; }
   [ -n "$LANGFUSE_PUBLIC_KEY" ] && [ -n "$LANGFUSE_SECRET_KEY" ] || return 0
   if output=$(cd .agents && npx -y @langfuse/cli skills push skills --recursive 2>&1); then
-    note "↑" "langfuse"
+    [ "$prune" = 1 ] && prune_langfuse
   else
     fail "langfuse : push échoué"
     printf '%s\n' "$output"
