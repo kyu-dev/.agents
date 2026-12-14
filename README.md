@@ -1,4 +1,4 @@
-<img src="assets/robot.gif" alt="Pixel-art robot stamping skills on a conveyor belt" width="100%">
+<img src="assets/harness.png" alt="Robot arm putting skills into a harness box" width="100%">
 
 # ~/.agents
 
