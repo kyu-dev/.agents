@@ -1,6 +1,36 @@
 {
-  "dismissed": {},
+  "dismissed": {
+    "findSkillsPrompt": true
+  },
+  "lastSelectedAgents": [
+    "amp",
+    "cline",
+    "codex",
+    "cursor",
+    "droid",
+    "fx",
+    "gemini-cli",
+    "github-copilot",
+    "goose",
+    "kilo",
+    "kimi-code-cli",
+    "opencode",
+    "pi",
+    "warp",
+    "zed",
+    "zencoder"
+  ],
   "skills": {
+    "find-skills": {
+      "commit": "248fea646fa7fdc2ebee05b7c083550047bc884b",
+      "installedAt": "2026-12-22T09:06:26.971Z",
+      "skillFolderHash": "6cb366873ddff7901347c9518a34e9c0a828eaa0",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "source": "vercel-labs/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/skills.git",
+      "updatedAt": "2026-12-22T09:06:26.971Z"
+    },
     "grilling": {
       "commit": "8497ce434abe59d36dc159ef47d46b4f84912c4f",
       "installedAt": "2026-12-12T12:58:33.785Z",
@@ -11,6 +41,16 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "updatedAt": "2026-12-12T12:58:33.785Z"
+    },
+    "herdr": {
+      "commit": "fc0f99a5c54e40e60270c4f91c20ebaef03bb924",
+      "installedAt": "2026-12-22T09:06:14.629Z",
+      "skillFolderHash": "2be0d86d481d1bb29c62e11ef37b78d27d01b478",
+      "skillPath": "skills/herdr/SKILL.md",
+      "source": "herdrdev/herdr",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/herdrdev/herdr.git",
+      "updatedAt": "2026-12-22T09:06:14.629Z"
     },
     "ponytail-audit": {
       "commit": "14f133a35df6c6e629faaec19135c0aa79d05665",
