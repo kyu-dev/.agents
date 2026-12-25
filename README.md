@@ -1,4 +1,4 @@
-<img src="assets/harness.png" alt="Robot arm putting skills into a harness box" width="100%">
+
 
 # ~/.agents
 
