@@ -24,6 +24,7 @@ link_all() {
   link ../.agents/AGENTS.md     .claude/CLAUDE.md
   link ../.agents/agents        .claude/agents
   link ../.agents/commands      .claude/commands
+  link ../.agents/AGENTS.md     .codex/AGENTS.md
   link ../../.agents/AGENTS.md  .pi/agent/AGENTS.md
   link ../../.agents/commands   .pi/agent/prompts
 }
@@ -64,7 +65,7 @@ remove_dead_skill_links() {
 }
 
 report_broken_links() {
-  for l in .claude/CLAUDE.md .claude/agents .claude/commands .pi/agent/AGENTS.md .pi/agent/prompts .claude/skills/*; do
+  for l in .claude/CLAUDE.md .claude/agents .claude/commands .codex/AGENTS.md .pi/agent/AGENTS.md .pi/agent/prompts .claude/skills/*; do
     [ -L "$l" ] && [ ! -e "$l" ] && fail "lien cassé : ~/$l"
   done
 }

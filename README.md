@@ -6,7 +6,7 @@ One place for my agent config: skills, global instructions, subagents and comman
 Every harness reads it through symlinks created by `scripts/sync-harness.sh`.
 
 ```
-AGENTS.md       → ~/.claude/CLAUDE.md, ~/.pi/agent/AGENTS.md
+AGENTS.md       → ~/.claude/CLAUDE.md, ~/.codex/AGENTS.md, ~/.pi/agent/AGENTS.md
 skills/<name>/  → ~/.claude/skills/<name>   (pi, Codex… read ~/.agents/skills directly)
 agents/         → ~/.claude/agents
 commands/       → ~/.claude/commands, ~/.pi/agent/prompts
