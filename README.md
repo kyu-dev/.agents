@@ -1,8 +1,10 @@
-<p align="center"><img src="assets/banner.jpg" alt=".agents" width="720"></p>
+<img src="assets/banner.jpg" alt="Agent config banner" width="100%">
 
-<h1 align="center">~/.agents</h1>
+# My agent setup
 
-<p align="center">One folder for all my agent config, shared by every harness.</p>
+My personal config for coding agents (Claude Code, Codex, Pi), kept in one versioned folder.
+
+It follows the existing conventions: [`AGENTS.md`](https://agents.md) for instructions and [Agent Skills](https://agentskills.io) for skills. A small script links everything into each harness, so a skill or rule I add once works everywhere.
 
 ## What's inside
 
